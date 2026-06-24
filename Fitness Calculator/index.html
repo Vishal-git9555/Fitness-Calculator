@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+
+    <nav class="top">
+        <div class="logo"><span class="dot"></span> Pulse / Check</div>
+        <div class="nav-links">
+            <a href="#calculator">Calculator</a>
+            <a href="#library">Move Library</a>
+        </div>
+    </nav>
+
+    <div class="pulse-strip" aria-hidden="true">
+        <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+            <path id="pulsePath" d=""></path>
+        </svg>
+    </div>
+
+    <main class="wrap">
+
+        <section id="calculator">
+            <p class="eyebrow">Daily vitals calculator</p>
+            <h1>Know the number behind every<br>meal and every mile.</h1>
+            <p class="hero-sub">Enter your height, weight, and a few details below. We'll work out roughly how many
+                calories your body burns each day, and what that means for your goal.</p>
+
+            <div class="hero-grid">
+                <form class="card" id="vitalsForm" novalidate>
+                    <h2>Vitals intake</h2>
+                    <p class="card-sub">A few numbers, nothing stored or sent anywhere.</p>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" min="100" max="250" step="0.5" placeholder="170" required>
+                        </div>
+                        <div class="field">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" min="30" max="300" step="0.1" placeholder="68" required>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="13" max="100" step="1" placeholder="28" required>
+                        </div>
+                        <div class="field">
+                            <label for="activity">Activity level</label>
+                            <select id="activity" required>
+                                <option value="1.2">Sedentary — desk job</option>
+                                <option value="1.375">Light — 1–3 days/week</option>
+                                <option value="1.55" selected>Moderate — 3–5 days/week</option>
+                                <option value="1.725">Active — 6–7 days/week</option>
+                                <option value="1.9">Very active — hard training</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Biological sex (used for the calorie formula)</label>
+                        <div class="radio-row">
+                            <span class="opt"><input type="radio" name="sex" id="sex-m" value="male" checked><label
+                                    for="sex-m" style="margin:0">Male</label></span>
+                            <span class="opt"><input type="radio" name="sex" id="sex-f" value="female"><label
+                                    for="sex-f" style="margin:0">Female</label></span>
+                            <span class="opt"><input type="radio" name="sex" id="sex-o" value="other"><label for="sex-o"
+                                    style="margin:0">Prefer not to say</label></span>
+                        </div>
+                    </div>
+
+                    <fieldset>
+                        <legend>Your goal</legend>
+                        <div class="segmented">
+                            <input type="radio" name="goal" id="goal-lose" value="lose"><label for="goal-lose">Lose
+                                weight</label>
+                            <input type="radio" name="goal" id="goal-maintain" value="maintain" checked><label
+                                for="goal-maintain">Maintain</label>
+                            <input type="radio" name="goal" id="goal-gain" value="gain"><label for="goal-gain"
+                                class="gain-label">Gain weight</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="health">Any health conditions or injuries? (optional)</label>
+                        <textarea id="health"
+                            placeholder="e.g. knee injury, pregnancy, heart condition — this just helps us add the right caution to your results"></textarea>
+                    </div>
+
+                    <button type="submit" class="primary">Calculate my numbers</button>
+                </form>
+
+                <div class="card leaf-top results-card placeholder" id="resultsCard">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <path d="M2 20H10L14 8L20 32L26 14L30 20H38" stroke="#5FB890" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <p>Fill in the form and your daily calorie target, BMI, and a goal-based estimate will show up here.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="library" id="library">
+            <div class="library-head">
+                <div>
+                    <h2>Move library</h2>
+                    <p>A working set of movements, sorted by what they train. Browse freely, or calculate your vitals
+                        above to get a set picked for your goal.</p>
+                </div>
+            </div>
+
+            <div class="tabs" role="tablist" id="tabs">
+                <button class="tab" role="tab" aria-selected="true" data-cat="all">All</button>
+                <button class="tab" role="tab" aria-selected="false" data-cat="cardio">Cardio</button>
+                <button class="tab" role="tab" aria-selected="false" data-cat="strength">Strength</button>
+                <button class="tab" role="tab" aria-selected="false" data-cat="core">Core</button>
+                <button class="tab" role="tab" aria-selected="false" data-cat="mobility">Mobility</button>
+            </div>
+
+            <div class="rail" id="rail">
+                <p class="rail-title">Picked for your goal</p>
+                <p class="rail-sub" id="railSub"></p>
+                <div class="rail-grid" id="railGrid"></div>
+            </div>
+
+            <div class="grid" id="exerciseGrid"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p>Estimates use the Mifflin-St Jeor equation and standard activity multipliers — they're a starting point,
+                not a diagnosis. This isn't medical advice. If you're pregnant, managing a health condition, recovering
+                from injury, or new to exercise, check with a healthcare provider before changing your diet or activity
+                routine.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
